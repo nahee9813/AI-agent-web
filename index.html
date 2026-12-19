@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EGAT Label No.5 × Click Camp 17</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#hero" class="logo-link" aria-label="หน้าแรก">
+        <img src="assets/cc17.png" alt="CC17 Logo" class="logo-img" />
+      </a>
+
+      <div class="header-search">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input type="text" id="headerSearchInput" placeholder="ค้นหาเครื่องใช้ไฟฟ้าต่างๆ..." autocomplete="off" />
+        <div class="search-suggestions" id="searchSuggestions" hidden></div>
+      </div>
+
+      <nav class="header-nav" aria-label="เมนูหลัก">
+        <a href="#knowledge">โครงการ/ความรู้</a>
+        <a href="#products">เครื่องใช้เบอร์ 5</a>
+        <a href="#calculator">คำนวณคาร์บอน</a>
+        <a href="#calculator">คิดค่าไฟ</a>
+        <a href="#solar">โซลาร์เซลล์</a>
+      </nav>
+
+      <button type="button" class="kid-toggle" id="kidModeToggle" aria-pressed="false">
+        <span class="toggle-dot"></span>
+        <span class="toggle-label">Kid Mode</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Glyph Portal Intro Animation (Scroll through "กฝผ" into Hero) -->
+    <section class="glyph-portal" id="glyphPortal" aria-label="กฝผ">
+      <div class="gp-pin" id="gpPin">
+        <div class="gp-field" id="gpField" aria-hidden="true">
+          <div class="gp-field-bg"></div>
+          <div class="gp-field-stars"></div>
+        </div>
+
+        <svg class="gp-art" id="gpArt" aria-hidden="true" focusable="false">
+          <defs>
+            <clipPath id="gpClip" clipPathUnits="userSpaceOnUse">
+              <text id="gpGlyph" x="0" y="0">กฝผ</text>
+            </clipPath>
+          </defs>
+        </svg>
+
+        <div class="gp-front" id="gpFront">
+          <p class="gp-eyebrow">มุมมองใหม่ของพลังงานสะอาดเริ่มที่นี่</p>
+          <p class="gp-support">เลื่อนลงเพื่อเข้าสู่โลกของ กฝผ</p>
+          <div class="gp-caption">
+            <a class="gp-enter" href="#hero">เข้าสู่เว็บไซต์ <span aria-hidden="true">↘</span></a>
+          </div>
+          <span class="gp-scroll-hint">Scroll for a closer look ↓</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hero Section: Dark Space Click Camp 17 Style -->
+    <section class="hero-section" id="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-stars" aria-hidden="true"></div>
+
+      <!-- 5 Characters with scroll-follow parallax (transparent PNGs) -->
+      <div class="hero-characters" id="heroCharacters" aria-hidden="true">
+        <div class="hero-char char-aurora" data-speed="0.38">
+          <img src="assets/birds/โปรเจค/Aurora.png" alt="Aurora" />
+        </div>
+        <div class="hero-char char-nebula" data-speed="0.52">
+          <img src="assets/birds/โปรเจค/Nebula .png" alt="Nebula" />
+        </div>
+        <div class="hero-char char-nova" data-speed="0.45">
+          <img src="assets/birds/โปรเจค/Nova.png" alt="Nova" />
+        </div>
+        <div class="hero-char char-orion" data-speed="0.34">
+          <img src="assets/birds/โปรเจค/Orion.png" alt="Orion" />
+        </div>
+        <div class="hero-char char-phoenix" data-speed="0.48">
+          <img src="assets/birds/โปรเจค/Phoenix.png" alt="Phoenix" />
+        </div>
+      </div>
+
+      <div class="hero-content">
+        <div class="hero-logo-wrap">
+          <img src="assets/birds/โปรเจค/โลโก้ cc17 x กฟผ.png" alt="โครงการฉลากประหยัดพลังงานเบอร์ 5 × กฟผ." class="hero-logo-img" />
+        </div>
+        <h1 class="hero-title">อะไรอยู่ในหัวคุณ</h1>
+        <div class="hero-typing-wrap">
+          <span class="typing-text" id="heroTyping"></span><span class="typing-cursor">|</span>
+        </div>
+        <p class="hero-subtitle" data-i18n="heroSubtitle">
+          ค้นหาคำตอบเรื่องการประหยัดไฟ เครื่องใช้ไฟฟ้า 5 ดาว การลดคาร์บอน และความคุ้มค่าในการเลือกใช้พลังงานอย่างยั่งยืน
+        </p>
+        <div class="hero-actions">
+          <a href="#products" class="btn btn-primary" data-i18n="heroBtnPrimary">สำรวจเครื่องใช้เบอร์ 5</a>
+          <a href="#calculator" class="btn btn-ghost" data-i18n="heroBtnSecondary">ลองคำนวณค่าไฟ</a>
+        </div>
+      </div>
+
+      <!-- Smooth Gradient Transition into Light Main BG -->
+      <div class="hero-fade" aria-hidden="true"></div>
+    </section>
+
+    <!-- Section 1: Overview & Knowledge Hub -->
+    <section class="content-section" id="knowledge">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker" data-i18n="sec1Kicker">01 • ข้อมูลโครงการและองค์ความรู้</span>
+          <h2 data-i18n="sec1Title">รู้จักฉลากประหยัดพลังงานเบอร์ 5</h2>
+          <p data-i18n="sec1Desc">
+            ฉลากเบอร์ 5 จาก กฟผ. ช่วยให้คุณเปรียบเทียบประสิทธิภาพพลังงานของเครื่องใช้ไฟฟ้าได้ง่ายขึ้น เพื่อประหยัดค่าไฟและช่วยลดผลกระทบต่อสิ่งแวดล้อม
+          </p>
+        </div>
+
+        <div class="knowledge-grid">
+          <article class="info-card">
+            <div class="card-icon blue">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#0056a3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <h3 data-i18n="k1Title">ภาพรวมโครงการ</h3>
+            <p data-i18n="k1Desc">
+              ส่งเสริมการใช้พลังงานอย่างมีประสิทธิภาพในภาคครัวเรือนและอุตสาหกรรม พร้อมเป็นข้อมูลประกอบการตัดสินใจเลือกซื้อเครื่องใช้ไฟฟ้าที่ได้มาตรฐาน
+            </p>
+          </article>
+
+          <article class="info-card">
+            <div class="card-icon amber">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="#f59e0b" stroke="#d97706" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <h3 data-i18n="k2Title">ความหมายของฉลาก &amp; ระดับดาว</h3>
+            <p data-i18n="k2Desc">
+              เกณฑ์ประสิทธิภาพรูปแบบใหม่แสดง "ระดับดาว" สูงสุด 5 ดาว ยิ่งจำนวนดาวมาก ยิ่งประหยัดไฟฟ้าและคุ้มค่าในระยะยาวมากขึ้น
+            </p>
+            <div class="star-legend" aria-label="ตัวอย่างระดับดาว">
+              <span class="star-pill">★ 1</span>
+              <span class="star-pill">★★ 2</span>
+              <span class="star-pill">★★★ 3</span>
+              <span class="star-pill">★★★★ 4</span>
+              <span class="star-pill active">★★★★★ 5</span>
+            </div>
+          </article>
+
+          <article class="info-card">
+            <div class="card-icon green">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5"/><path d="M11 19h8.2a1.8 1.8 0 0 0 1.55-.89 1.79 1.79 0 0 0 .01-1.79l-1.91-3.32"/><path d="M12.3 3.9 10.6 7l3.9 2.2"/><path d="M14.2 5.4 16 8.5"/></svg>
+            </div>
+            <h3 data-i18n="k3Title">แนวคิดรักษ์โลก (Circular Economy)</h3>
+            <p data-i18n="k3Desc">
+              สแกน QR Code บนฉลากเพื่อดูคู่มือการใช้งานอย่างถูกวิธี การดูแลรักษา และแนวทางการจัดการซากผลิตภัณฑ์อย่างยั่งยืน
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Product Catalog -->
+    <section class="content-section alt-bg" id="products">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker" data-i18n="sec2Kicker">02 • ฐานข้อมูลผลิตภัณฑ์เบอร์ 5</span>
+          <h2 data-i18n="sec2Title">ค้นหาเครื่องใช้ไฟฟ้าที่ผ่านการรับรอง</h2>
+          <p data-i18n="sec2Desc">
+            เลือกดูตามหมวดหมู่ ยี่ห้อ และระดับดาว เพื่อเปรียบเทียบค่าไฟฟ้าประเมินต่อปีได้ทันที
+          </p>
+        </div>
+
+        <div class="filter-bar">
+          <div class="category-pills" id="categoryPills">
+            <button type="button" class="pill active" data-category="ทั้งหมด">ทั้งหมด</button>
+            <button type="button" class="pill" data-category="เครื่องปรับอากาศ">เครื่องปรับอากาศ</button>
+            <button type="button" class="pill" data-category="ตู้เย็น">ตู้เย็น</button>
+            <button type="button" class="pill" data-category="เครื่องซักผ้า">เครื่องซักผ้า</button>
+            <button type="button" class="pill" data-category="ทีวี">ทีวี</button>
+            <button type="button" class="pill" data-category="พัดลม">พัดลม</button>
+          </div>
+          <div class="filter-selects">
+            <select id="brandFilter" aria-label="กรองตามยี่ห้อ">
+              <option value="ทั้งหมด">ทุกยี่ห้อ</option>
+              <option value="CoolPro">CoolPro</option>
+              <option value="EcoHome">EcoHome</option>
+              <option value="ThaiVolt">ThaiVolt</option>
+              <option value="GreenAir">GreenAir</option>
+            </select>
+            <select id="starFilter" aria-label="กรองตามระดับดาว">
+              <option value="0">ทุกระดับดาว</option>
+              <option value="5">5 ดาว</option>
+              <option value="4">4 ดาวขึ้นไป</option>
+              <option value="3">3 ดาวขึ้นไป</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="product-grid" id="productGrid">
+          <!-- Populated by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Interactive Cost & Carbon Calculator -->
+    <section class="content-section" id="calculator">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker" data-i18n="sec3Kicker">03 • เครื่องมือคำนวณความคุ้มค่า</span>
+          <h2 data-i18n="sec3Title">คำนวณค่าไฟ &amp; คาร์บอนที่ประหยัดได้</h2>
+          <p data-i18n="sec3Desc">
+            ลองเลือกเครื่องใช้ไฟฟ้าและเวลาใช้งาน เพื่อดูว่าถ้าเปลี่ยนมาใช้รุ่นเบอร์ 5 (5 ดาว) จะช่วยประหยัดเงินและลดคาร์บอนต่อปีได้เท่าไร
+          </p>
+        </div>
+
+        <div class="calc-card">
+          <div class="calc-form">
+            <label class="field">
+              <span data-i18n="calcTypeLabel">ประเภทเครื่องใช้ไฟฟ้า</span>
+              <select id="calcAppliance">
+                <option value="ac">เครื่องปรับอากาศ (12,000 BTU)</option>
+                <option value="fridge">ตู้เย็น (2 ประตู)</option>
+                <option value="washer">เครื่องซักผ้า</option>
+                <option value="tv">ทีวี (55 นิ้ว)</option>
+                <option value="fan">พัดลมตั้งพื้น</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span data-i18n="calcWattOldLabel">กำลังไฟเครื่องเดิม (วัตต์)</span>
+              <input type="number" id="calcWattOld" value="1200" min="10" max="5000" />
+            </label>
+
+            <label class="field">
+              <span data-i18n="calcWattNewLabel">กำลังไฟรุ่นเบอร์ 5 (วัตต์)</span>
+              <input type="number" id="calcWattNew" value="780" min="10" max="5000" />
+            </label>
+
+            <label class="field">
+              <span data-i18n="calcHoursLabel">ใช้งานเฉลี่ยต่อวัน (ชั่วโมง)</span>
+              <input type="number" id="calcHours" value="8" min="1" max="24" />
+            </label>
+
+            <label class="field">
+              <span data-i18n="calcRateLabel">ค่าไฟต่อหน่วย (บาท/kWh)</span>
+              <input type="number" id="calcRate" value="4.2" min="1" max="15" step="0.1" />
+            </label>
+
+            <button type="button" class="btn btn-primary full-width" id="calcBtn" data-i18n="calcBtn">คำนวณความคุ้มค่า</button>
+          </div>
+
+          <div class="calc-result">
+            <h3 data-i18n="calcResultTitle">ผลประเมินต่อปี</h3>
+            <div class="result-stats">
+              <div class="stat-box">
+                <span class="stat-label" data-i18n="statOld">ค่าไฟเครื่องเดิม</span>
+                <strong id="resOldCost">฿14,717</strong>
+                <small>บาท / ปี</small>
+              </div>
+              <div class="stat-box highlight">
+                <span class="stat-label" data-i18n="statNew">ค่าไฟรุ่นเบอร์ 5</span>
+                <strong id="resNewCost">฿9,566</strong>
+                <small>บาท / ปี</small>
+              </div>
+              <div class="stat-box green">
+                <span class="stat-label" data-i18n="statSave">ประหยัดเงินได้</span>
+                <strong id="resSaveCost">฿5,151</strong>
+                <small>บาท / ปี</small>
+              </div>
+              <div class="stat-box blue">
+                <span class="stat-label" data-i18n="statCarbon">ลดคาร์บอนได้</span>
+                <strong id="resCarbon">613</strong>
+                <small>kg CO₂ / ปี</small>
+              </div>
+            </div>
+            <p class="calc-note" id="calcNote" data-i18n="calcNote">
+              * เป็นการคำนวณเบื้องต้นจากค่าไฟเฉลี่ย เพื่อประกอบการตัดสินใจเลือกซื้อผลิตภัณฑ์ประหยัดพลังงาน
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Solar Section (with EGAT solar usage details) -->
+    <section class="content-section solar-section" id="solar">
+      <div class="container">
+        <div class="solar-box">
+          <div>
+            <span class="section-kicker" data-i18n="solarKicker">พลังงานสะอาดจาก กฟผ.</span>
+            <h2 data-i18n="solarTitle">โซลาร์เซลล์ + เครื่องใช้เบอร์ 5</h2>
+            <p data-i18n="solarDesc">
+              กฟผ. ส่งเสริมการใช้พลังงานแสงอาทิตย์ควบคู่กับเครื่องใช้ไฟฟ้า 5 ดาว เพื่อความมั่นคงทางพลังงานและการลดก๊าซเรือนกระจกอย่างยั่งยืน
+            </p>
+          </div>
+          <div class="solar-badge">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            Clean Energy
+          </div>
+        </div>
+        <div class="solar-grid">
+          <article class="solar-mini-card">
+            <h3 data-i18n="solar1Title">โซลาร์เซลล์ลอยน้ำไฮบริด (Hydro-Floating Solar)</h3>
+            <p data-i18n="solar1Desc">ติดตั้งแผงโซลาร์เซลล์บนผิวน้ำในเขื่อนของ กฟผ. เพื่อผลิตไฟฟ้าร่วมกับพลังน้ำ ลดความผันผวนของพลังงานหมุนเวียนและใช้พื้นที่อย่างคุ้มค่า</p>
+          </article>
+          <article class="solar-mini-card">
+            <h3 data-i18n="solar2Title">Solar Rooftop สำหรับบ้านและอาคาร</h3>
+            <p data-i18n="solar2Desc">สนับสนุนการติดตั้งแผงโซลาร์บนหลังคาคู่กับเครื่องใช้ไฟฟ้าเบอร์ 5 ช่วยลดค่าไฟช่วงกลางวันและคืนทุนได้เร็วยิ่งขึ้น</p>
+          </article>
+          <article class="solar-mini-card">
+            <h3 data-i18n="solar3Title">ระบบกักเก็บพลังงาน (BESS)</h3>
+            <p data-i18n="solar3Desc">เก็บพลังงานไฟฟ้าที่ผลิตได้จากแสงอาทิตย์ไว้ใช้ในช่วงเวลาที่ไม่มีแดด ทำให้ระบบไฟฟ้าสะอาดมีเสถียรภาพมากขึ้น</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Business / B2B (Concise) -->
+    <section class="content-section alt-bg" id="business">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker" data-i18n="sec4Kicker">04 • บริการสำหรับผู้ประกอบการ</span>
+          <h2 data-i18n="sec4Title">เข้าร่วมโครงการฉลากเบอร์ 5 (B2B)</h2>
+        </div>
+        <div class="steps-row">
+          <div class="step-card">
+            <span class="step-num">1</span>
+            <h3 data-i18n="b1Title">สมัครและเตรียมข้อมูล</h3>
+            <p data-i18n="b1Desc">ผู้ผลิตหรือผู้นำเข้าลงทะเบียนข้อมูลผลิตภัณฑ์ตามเกณฑ์มาตรฐาน</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">2</span>
+            <h3 data-i18n="b2Title">ทดสอบประสิทธิภาพ</h3>
+            <p data-i18n="b2Desc">ยื่นผลการทดสอบพลังงานจากห้องปฏิบัติการที่ได้รับการรับรอง</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">3</span>
+            <h3 data-i18n="b3Title">จัดการผ่าน e-Label No.5</h3>
+            <p data-i18n="b3Desc">ติดตามสถานะและจัดการเอกสารฉลากได้สะดวกผ่านระบบออนไลน์</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Updates & Contact (Concise) -->
+    <section class="content-section" id="contact">
+      <div class="container footer-grid">
+        <div>
+          <span class="section-kicker" data-i18n="sec5Kicker">05 • ข่าวสารและช่องทางติดต่อ</span>
+          <h2 data-i18n="sec5Title">อัปเดตล่าสุด</h2>
+          <ul class="news-list">
+            <li><span class="news-date">ธ.ค. 2569</span> อัปเดตเกณฑ์ประสิทธิภาพระดับดาวสำหรับเครื่องปรับอากาศรุ่นใหม่</li>
+            <li><span class="news-date">พ.ย. 2569</span> แนะนำฟีเจอร์ QR Code บนฉลากเพื่อแนวทางดูแลรักษาแบบ Circular Economy</li>
+          </ul>
+        </div>
+        <div class="contact-card">
+          <h3>กองส่งเสริมมาตรฐานประสิทธิภาพพลังงาน กฟผ.</h3>
+          <p>ข้อมูลอ้างอิงจากโครงการฉลากประหยัดพลังงานเบอร์ 5</p>
+          <a href="https://labelno5.egat.co.th/home/labelno5/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            เปิดเว็บไซต์ labelno5.egat.co.th
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 EGAT Label No.5 × Click Camp 17 Prototype</span>
+      <span>ออกแบบสำหรับงาน AI Agent Hackathon กฟผ.</span>
+    </div>
+  </footer>
+
+  <!-- Floating AI Assistant (Circular EGAT Mascot Bubble) -->
+  <div class="ai-widget" id="aiWidget">
+    <div class="ai-chat-panel" id="aiChatPanel" hidden>
+      <div class="ai-chat-header">
+        <div class="ai-header-info">
+          <img src="assets/birds/โปรเจค/มาตคอส กฟผ .png" alt="EGAT Mascot" class="ai-avatar-sm" />
+          <div>
+            <strong>AI ผู้ช่วยเบอร์ 5</strong>
+            <small id="aiModeLabel">โหมดปกติ</small>
+          </div>
+        </div>
+        <button type="button" class="ai-min-btn" id="aiMinimizeBtn" aria-label="ย่อหน้าต่างแชท">—</button>
+      </div>
+      <div class="ai-messages" id="aiMessages">
+        <div class="ai-msg bot" id="aiWelcomeMsg">
+          สวัสดีครับ! มีคำถามเรื่องฉลากเบอร์ 5 การประหยัดไฟ หรือการลดคาร์บอน ถามผมได้เลยครับ
+        </div>
+      </div>
+      <div class="ai-quick-prompts">
+        <button type="button" data-q="5 ดาวคืออะไร?">5 ดาวคืออะไร?</button>
+        <button type="button" data-q="วิธีลดคาร์บอนง่ายๆ">วิธีลดคาร์บอน</button>
+        <button type="button" data-q="แอร์ประหยัดไฟเลือกยังไง">เลือกแอร์ยังไง</button>
+      </div>
+      <form class="ai-input-row" id="aiForm">
+        <input type="text" id="aiInput" placeholder="พิมพ์คำถามของคุณ..." autocomplete="off" />
+        <button type="submit">ส่ง</button>
+      </form>
+    </div>
+
+    <button type="button" class="ai-bubble" id="aiBubble" aria-label="เปิด AI Assistant">
+      <img src="assets/birds/โปรเจค/มาตคอส กฟผ .png" alt="AI ผู้ช่วย กฟผ." />
+    </button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

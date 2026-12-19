@@ -24,9 +24,20 @@ if (fs.existsSync(envPath)) {
 
 const PORT = Number(process.env.PORT || 3000);
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY || "";
-const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
 const SUPABASE_URL = (process.env.SUPABASE_URL || "").replace(/\/$/, "");
 const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || "";
+
+// Load Label No.5 knowledge base (from labelno5.egat.co.th)
+let LABELNO5_KNOWLEDGE = "";
+try {
+  const kbPath = path.join(__dirname, "knowledge", "labelno5_products.json");
+  if (fs.existsSync(kbPath)) {
+    LABELNO5_KNOWLEDGE = fs.readFileSync(kbPath, "utf8");
+  }
+} catch (err) {
+  console.error("[Knowledge load error]", err.message);
+}
 
 const MIME_TYPES = {
   ".html": "text/html; charset=utf-8",
@@ -153,10 +164,14 @@ async function callGemini(message, mode, history = [], productContext = []) {
         .join("\n")}`
     : "";
 
+  const knowledgeNote = LABELNO5_KNOWLEDGE
+    ? `\n\nฐานความรู้ผลิตภัณฑ์ฉลากเบอร์ 5 (อ้างอิงจาก https://labelno5.egat.co.th/home/ผลิตภัณฑ์เบอร์5/):\n${LABELNO5_KNOWLEDGE}`
+    : "";
+
   const systemInstruction =
     (mode === "kid"
       ? "คุณคือ AI ผู้ช่วยฉลากประหยัดพลังงานเบอร์ 5 ของ กฟผ. (โหมดเด็ก) ให้ตอบเป็นภาษาไทยที่สั้น สนุก เข้าใจง่าย เหมาะสำหรับเด็กอายุ 8-12 ปี เน้นเรื่องการประหยัดไฟ เครื่องใช้ไฟฟ้า 5 ดาว การลดคาร์บอน และโซลาร์เซลล์"
-      : "คุณคือ AI ผู้ช่วยฉลากประหยัดพลังงานเบอร์ 5 ของ กฟผ. (การไฟฟ้าฝ่ายผลิตแห่งประเทศไทย) ให้ตอบเป็นภาษาไทยอย่างสุภาพ กระชับ ชัดเจน อ้างอิงหลักการของฉลากประหยัดพลังงานเบอร์ 5 ระดับดาว (1-5 ดาว) แนวคิด Circular Economy / QR Code การลดคาร์บอน และโครงการโซลาร์เซลล์ของ กฟผ. (เช่น Hydro-Floating Solar, Solar Rooftop, BESS)") + catalogNote;
+      : "คุณคือ AI ผู้ช่วยฉลากประหยัดพลังงานเบอร์ 5 ของ กฟผ. (การไฟฟ้าฝ่ายผลิตแห่งประเทศไทย) ให้ตอบเป็นภาษาไทยอย่างสุภาพ กระชับ ชัดเจน อ้างอิงหลักการของฉลากประหยัดพลังงานเบอร์ 5 ระดับดาว (1-5 ดาว) แนวคิด Circular Economy / QR Code การลดคาร์บอน และโครงการโซลาร์เซลล์ของ กฟผ. (เช่น Hydro-Floating Solar, Solar Rooftop, BESS)") + knowledgeNote + catalogNote;
 
   const contents = [];
   for (const h of history.slice(-6)) {

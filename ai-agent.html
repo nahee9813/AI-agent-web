@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Agent ผลิตภัณฑ์เบอร์ 5 | EGAT Label No.5 × Click Camp 17</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="ai-agent.css" />
+</head>
+<body>
+  <header class="agent-topbar">
+    <div class="agent-topbar-inner">
+      <a href="index.html" class="agent-brand" aria-label="กลับหน้าแรก">
+        <img src="assets/cc17.png" alt="CC17 Logo" class="agent-brand-logo" />
+        <div class="agent-brand-text">
+          <strong>AI Agent เบอร์ 5</strong>
+          <span>EGAT Label No.5 × Click Camp 17</span>
+        </div>
+      </a>
+
+      <nav class="agent-nav">
+        <a href="index.html">หน้าแรก</a>
+        <a href="index.html#products">สินค้าเบอร์ 5</a>
+        <a href="https://labelno5.egat.co.th/home/%e0%b8%9c%e0%b8%a5%e0%b8%b4%e0%b8%95%e0%b8%a0%e0%b8%b1%e0%b8%93%e0%b8%91%e0%b9%8c%e0%b9%80%e0%b8%9a%e0%b8%ad%e0%b8%a3%e0%b9%8c5/" target="_blank" rel="noopener noreferrer">แหล่งข้อมูล กฟผ. ↗</a>
+      </nav>
+
+      <button type="button" class="mode-pill" id="modeToggleBtn" aria-pressed="false">
+        <span class="mode-dot"></span>
+        <span id="modeToggleText">โหมดปกติ</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="agent-layout">
+    <aside class="agent-sidebar">
+      <div class="sidebar-card mascot-card">
+        <img src="assets/birds/โปรเจค/มาตคอส กฟผ .png" alt="EGAT Mascot" class="sidebar-mascot" />
+        <h2>ผู้ช่วย AI ผลิตภัณฑ์เบอร์ 5</h2>
+        <p>ตอบคำถามเกี่ยวกับฉลากประหยัดไฟฟ้าเบอร์ 5 ระดับดาว วิธีเลือกเครื่องใช้ไฟฟ้า และข้อมูลจาก กฟผ.</p>
+      </div>
+
+      <div class="sidebar-card">
+        <h3>คำถามแนะนำ</h3>
+        <div class="prompt-list">
+          <button type="button" class="prompt-chip" data-q="ฉลากเบอร์ 5 มีระดับดาวกี่ระดับ และต่างกันยังไง?">
+            ระดับดาว 1–5 ดาวต่างกันยังไง?
+          </button>
+          <button type="button" class="prompt-chip" data-q="วิธีดูข้อมูลบนฉลากประหยัดไฟฟ้าเบอร์ 5 มีอะไรบ้าง?">
+            บนฉลากเบอร์ 5 มีข้อมูลอะไรบ้าง?
+          </button>
+          <button type="button" class="prompt-chip" data-q="ช่วยแนะนำวิธีเลือกแอร์เบอร์ 5 ที่ประหยัดไฟที่สุด">
+            เลือกแอร์เบอร์ 5 ยังไงให้คุ้ม?
+          </button>
+          <button type="button" class="prompt-chip" data-q="ตู้เย็นเบอร์ 5 กับพัดลมเบอร์ 5 ดูค่าไฟต่อปีตรงไหน?">
+            ดูค่าไฟต่อปีบนฉลากตรงไหน?
+          </button>
+          <button type="button" class="prompt-chip" data-q="QR Code บนฉลากเบอร์ 5 ใช้ทำอะไรได้บ้าง?">
+            QR Code บนฉลากใช้ทำอะไร?
+          </button>
+        </div>
+      </div>
+
+      <div class="sidebar-card">
+        <h3>แหล่งข้อมูลอ้างอิง</h3>
+        <a class="source-link" href="https://labelno5.egat.co.th/home/%e0%b8%9c%e0%b8%a5%e0%b8%b4%e0%b8%95%e0%b8%a0%e0%b8%b1%e0%b8%93%e0%b8%91%e0%b9%8c%e0%b9%80%e0%b8%9a%e0%b8%ad%e0%b8%a3%e0%b9%8c5/" target="_blank" rel="noopener noreferrer">
+          ผลิตภัณฑ์เบอร์ 5 (labelno5.egat.co.th) ↗
+        </a>
+        <div class="status-meta" id="catalogStatus">กำลังเชื่อมต่อฐานข้อมูล...</div>
+      </div>
+    </aside>
+
+    <section class="chat-stage" aria-label="ห้องสนทนา AI Agent">
+      <div class="chat-messages" id="chatMessages">
+        <div class="msg-row bot">
+          <img src="assets/birds/โปรเจค/มาตคอส กฟผ .png" alt="AI" class="msg-avatar" />
+          <div class="msg-bubble">
+            สวัสดีครับ! ผมคือ <strong>AI Agent ผลิตภัณฑ์เบอร์ 5</strong> พร้อมช่วยตอบคำถามเกี่ยวกับข้อมูลฉลากประหยัดไฟฟ้าเบอร์ 5 ระดับดาว วิธีเลือกซื้อเครื่องใช้ไฟฟ้า และการประหยัดพลังงานจาก กฟผ. ครับ ลองพิมพ์คำถามหรือกดปุ่มคำถามแนะนำด้านซ้ายได้เลย!
+          </div>
+        </div>
+      </div>
+
+      <form class="chat-composer" id="chatForm">
+        <input
+          type="text"
+          id="chatInput"
+          placeholder="ถามเรื่องผลิตภัณฑ์เบอร์ 5 เช่น ระดับดาว, แอร์, ตู้เย็น, ค่าไฟต่อปี..."
+          autocomplete="off"
+          required
+        />
+        <button type="submit" id="sendBtn">ส่งคำถาม</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="ai-agent.js"></script>
+</body>
+</html>
